@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% set active_page = 'risk' %}
+{% set page_title = 'Risk Analytics' %}
+{% set page_subtitle = 'VaR and realized volatility for downside and dispersion assessment.' %}
+
+{% block content %}
+<section class="kpi-grid">
+  <article class="kpi-card danger">
+    <h3>VaR (95%)</h3>
+    <p class="kpi">${{ "{:,.2f}".format(risk_stats.var95) }}</p>
+    <span class="caption">Potential loss over 30 days (5% tail)</span>
+  </article>
+  <article class="kpi-card">
+    <h3>5th Percentile Value</h3>
+    <p class="kpi">${{ "{:,.2f}".format(risk_stats.p5_final) }}</p>
+  </article>
+  <article class="kpi-card">
+    <h3>Latest 30D Volatility</h3>
+    <p class="kpi">{{ "{:.2%}".format(risk_stats.latest_vol) }}</p>
+  </article>
+  <article class="kpi-card">
+    <h3>Average Daily Return</h3>
+    <p class="kpi">{{ "{:.3%}".format(risk_stats.avg_daily) }}</p>
+  </article>
+</section>
+
+<section class="panel">
+  <h2>Volatility And Return Distribution</h2>
+  <img src="{{ url_for('static', filename=chart) }}" alt="Risk chart">
+</section>
+{% endblock %}

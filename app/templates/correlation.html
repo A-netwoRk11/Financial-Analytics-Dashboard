@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% set active_page = 'correlation' %}
+{% set page_title = 'Correlation View' %}
+{% set page_subtitle = 'How assets co-move across market regimes and shared shocks.' %}
+
+{% block content %}
+<section class="panel two-col">
+  <div>
+    <h2>Heatmap</h2>
+    <img src="{{ url_for('static', filename=chart) }}" alt="Correlation heatmap">
+  </div>
+  <div>
+    <h2>Correlation Table</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Asset</th>
+            {% for col in columns %}
+            <th>{{ col }}</th>
+            {% endfor %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in rows %}
+          <tr>
+            <td>{{ row.asset }}</td>
+            {% for v in row['values'] %}
+            <td>{{ "{:.2f}".format(v) }}</td>
+            {% endfor %}
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}

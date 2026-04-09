@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title or "Financial Analytics Dashboard" }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand-wrap">
+        <div class="brand-mark"></div>
+        <div>
+          <div class="brand">QuantScope</div>
+          <p class="tagline">Terminal Edition</p>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="{{ url_for('dashboard') }}" class="{% if active_page == 'dashboard' %}active{% endif %}">Dashboard</a>
+        <a href="{{ url_for('simulation') }}" class="{% if active_page == 'simulation' %}active{% endif %}">Monte Carlo</a>
+        <a href="{{ url_for('risk') }}" class="{% if active_page == 'risk' %}active{% endif %}">Risk</a>
+        <a href="{{ url_for('correlation') }}" class="{% if active_page == 'correlation' %}active{% endif %}">Correlation</a>
+      </nav>
+      <div class="sidebar-foot">
+        <span class="status-dot"></span>
+        Live pricing feed active
+      </div>
+    </aside>
+
+    <main class="content">
+      <div class="ticker-strip" aria-label="market summary">
+        <span><strong>AAPL</strong> 191.12 <em>+1.12%</em></span>
+        <span><strong>MSFT</strong> 423.40 <em>+0.62%</em></span>
+        <span><strong>TSLA</strong> 175.88 <em>-0.74%</em></span>
+        <span><strong>AMZN</strong> 189.22 <em>+0.95%</em></span>
+      </div>
+      <header class="page-header">
+        <h1>{{ page_title }}</h1>
+        <p>{{ page_subtitle }}</p>
+      </header>
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</body>
+</html>
